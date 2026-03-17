@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistici Loto & Joker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; gap:0.75rem; flex-wrap:wrap;">
+            <h1 style="margin-bottom:0;">Statistici Loto &amp; Joker</h1>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <a href="/" style="text-decoration:none;">
+                    <button type="button" style="flex:none; padding-inline:1.1rem; background:#111827; border:1px solid rgba(148,163,184,0.5); font-weight:500;">Înapoi la generator</button>
+                </a>
+                <a href="/logout" style="text-decoration:none;">
+                    <button type="button" style="flex:none; padding-inline:1.1rem; background:#0f172a; border:1px solid rgba(148,163,184,0.5); font-weight:500;">Ieșire</button>
+                </a>
+            </div>
+        </div>
+
+        <section>
+            <h2>6 din 49</h2>
+            <div class="buttons" style="margin-bottom:0.7rem;">
+                <span style="font-size:0.85rem; color:#9ca3af;">Frecvența numerelor în toate tragerile (total {{ total_649 }} trageri)</span>
+            </div>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Top 20 cele mai ieșite</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in top_649 %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_649 %}{{ ('%.2f' % (freq * 100.0 / total_649)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Top 20 cele mai rare</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in rare_649 %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_649 %}{{ ('%.2f' % (freq * 100.0 / total_649)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Joker</h2>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Numere principale - cele mai ieșite ({{ total_joker }} trageri)</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in top_joker_main %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_joker %}{{ ('%.2f' % (freq * 100.0 / total_joker)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Numere principale - cele mai rare</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in rare_joker_main %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_joker %}{{ ('%.2f' % (freq * 100.0 / total_joker)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1.25rem;">
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Joker - cele mai ieșite ({{ total_joker }} trageri)</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Joker</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in top_joker_joker %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_joker %}{{ ('%.2f' % (freq * 100.0 / total_joker)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Joker - cele mai rare</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Joker</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in rare_joker_joker %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_joker %}{{ ('%.2f' % (freq * 100.0 / total_joker)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>5 din 40</h2>
+            <div class="buttons" style="margin-bottom:0.7rem;">
+                <span style="font-size:0.85rem; color:#9ca3af;">Frecvența celor 6 numere extrase în toate tragerile (total {{ total_540 }} trageri)</span>
+            </div>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Top 20 cele mai ieșite</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in top_540 %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_540 %}{{ ('%.2f' % (freq * 100.0 / total_540)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex:1 1 240px;">
+                    <h3 style="font-size:0.95rem; margin-top:0;">Top 20 cele mai rare</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <thead>
+                            <tr style="color:#9ca3af;">
+                                <th style="text-align:left; padding:0.25rem 0.3rem;">Nr</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">Apariții</th>
+                                <th style="text-align:right; padding:0.25rem 0.3rem;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for num, freq in rare_540 %}
+                            <tr>
+                                <td style="padding:0.22rem 0.3rem;">{{ num }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{{ freq }}</td>
+                                <td style="padding:0.22rem 0.3rem; text-align:right;">{% if total_540 %}{{ ('%.2f' % (freq * 100.0 / total_540)) }}{% else %}0.00{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autentificare Loto &amp; Joker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <section>
+            <h2>Autentificare</h2>
+            <form method="post">
+                <label for="password">Parolă:</label>
+                <input id="password" name="password" type="password" required />
+                <div class="buttons">
+                    <button type="submit">Intră</button>
+                </div>
+                {% if error %}
+                <div class="msg" style="color:#f97373; margin-top:0.5rem;">{{ error }}</div>
+                {% endif %}
+            </form>
+        </section>
+    </div>
+</body>
+</html>

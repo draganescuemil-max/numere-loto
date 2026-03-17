@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrare trageri</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; gap:0.75rem; flex-wrap:wrap;">
+        <h1 style="margin-bottom:0;">Administrare trageri</h1>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="/" style="text-decoration:none;">
+                <button type="button" style="flex:none; padding-inline:1.1rem; background:#111827; border:1px solid rgba(148,163,184,0.5); font-weight:500;">Înapoi la generator</button>
+            </a>
+            <a href="/logout" style="text-decoration:none;">
+                <button type="button" style="flex:none; padding-inline:1.1rem; background:#0f172a; border:1px solid rgba(148,163,184,0.5); font-weight:500;">Ieșire</button>
+            </a>
+        </div>
+    </div>
+
+    <section>
+        <h2>6 din 49 &ndash; ultimele 5 trageri</h2>
+        <div id="admin-649" style="font-size:0.9rem; color:#e5e7eb;"></div>
+    </section>
+
+    <section>
+        <h2>Joker &ndash; ultimele 5 trageri</h2>
+        <div id="admin-joker" style="font-size:0.9rem; color:#e5e7eb;"></div>
+    </section>
+
+    <section>
+        <h2>5 din 40 &ndash; ultimele 5 trageri</h2>
+        <div id="admin-540" style="font-size:0.9rem; color:#e5e7eb;"></div>
+    </section>
+</div>
+
+<script>
+async function loadAdmin(game, targetId) {
+    const container = document.getElementById(targetId);
+    container.innerHTML = '<span style="color:#9ca3af;">Se încarcă...</span>';
+    try {
+        const res = await fetch(`/api/admin/last/${game}`);
+        const data = await res.json();
+        if (!res.ok) {
+            container.textContent = data.error || 'Eroare la încărcare.';
+            return;
+        }
+        const draws = data.draws || [];
+        if (!draws.length) {
+            container.innerHTML = '<span style="color:#9ca3af;">Nu există încă trageri înregistrate.</span>';
+            return;
+        }
+        const list = document.createElement('div');
+        list.style.display = 'flex';
+        list.style.flexDirection = 'column';
+        list.style.gap = '0.35rem';
+        draws.forEach(d => {
+            const row = document.createElement('div');
+            row.style.display = 'flex';
+            row.style.justifyContent = 'space-between';
+            row.style.alignItems = 'center';
+            row.style.gap = '0.75rem';
+
+            const info = document.createElement('div');
+            if (game === 'joker') {
+                const main = (d.main || d.numbers.slice(0, 5)).join(' ');
+                const jk = d.joker || d.numbers[d.numbers.length - 1];
+                info.textContent = `${d.date} – ${main} | Joker: ${jk}`;
+            } else {
+                info.textContent = `${d.date} – ${d.numbers.join(' ')}`;
+            }
+
+            const btn = document.createElement('button');
+            btn.textContent = 'Șterge';
+            btn.style.flex = '0 0 auto';
+            btn.onclick = async () => {
+                if (!confirm('Sigur vrei să ștergi această tragere?')) return;
+                const resDel = await fetch(`/api/admin/delete/${game}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: d.id })
+                });
+                const resp = await resDel.json();
+                if (!resDel.ok) {
+                    alert(resp.error || 'Eroare la ștergere.');
+                } else {
+                    loadAdmin(game, targetId);
+                }
+            };
+
+            row.appendChild(info);
+            row.appendChild(btn);
+            list.appendChild(row);
+        });
+        container.innerHTML = '';
+        container.appendChild(list);
+    } catch (e) {
+        container.textContent = 'Eroare de rețea.';
+    }
+}
+
+loadAdmin('649', 'admin-649');
+loadAdmin('joker', 'admin-joker');
+loadAdmin('540', 'admin-540');
+</script>
+</body>
+</html>

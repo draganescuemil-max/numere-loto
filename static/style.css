@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+    color: #e5e7eb;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 1.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+}
+
+section {
+    background: #020617;
+    border-radius: 1rem;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+section h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+    color: #f9fafb;
+}
+
+.last-info {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin-bottom: 0.85rem;
+}
+
+.add-panel {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 0.75rem;
+    padding: 0.9rem 0.9rem 0.75rem;
+    border: 1px solid rgba(51, 65, 85, 0.9);
+    margin-bottom: 1rem;
+}
+
+.add-panel label {
+    display: block;
+    font-size: 0.85rem;
+    color: #cbd5f5;
+    margin-bottom: 0.5rem;
+}
+
+.add-row {
+    display: flex;
+    gap: 0.6rem;
+}
+
+input[type="text"],
+input[type="number"] {
+    background: #020617;
+    border-radius: 999px;
+    border: 1px solid rgba(75, 85, 99, 0.9);
+    padding: 0.5rem 0.9rem;
+    color: #e5e7eb;
+    font-size: 0.95rem;
+    outline: none;
+    min-width: 0;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+button {
+    flex: 1 1 140px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: background 0.18s ease, transform 0.08s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.result {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-top: 0.4rem;
+}
+
+.msg {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: #f97373;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.25rem 0.9rem 2rem;
+    }
+
+    section {
+        padding: 1.25rem 1rem;
+    }
+
+    .add-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-row input[type="text"],
+    .add-row input[type="number"],
+    .add-row button {
+        width: 100%;
+    }
+
+    button {
+        flex: 1 1 100%;
+    }
+}
